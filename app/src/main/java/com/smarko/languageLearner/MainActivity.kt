@@ -1,4 +1,4 @@
-package com.example.szakdolgozat
+package com.smarko.languageLearner
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,9 +9,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import com.example.szakdolgozat.navigation.AppNavigation
-import com.example.szakdolgozat.ui.theme.SzakdolgozatTheme
-import com.example.szakdolgozat.viewmodel.AuthViewModel
+import com.smarko.languageLearner.navigation.AppNavigation
+import com.smarko.languageLearner.ui.theme.SzakdolgozatTheme
+import com.smarko.languageLearner.viewmodel.AuthViewModel
 
 class MainActivity : ComponentActivity() {
     private val authViewModel: AuthViewModel by viewModels()

@@ -1,9 +1,9 @@
-package com.example.szakdolgozat.viewmodel
+package com.smarko.languageLearner.viewmodel
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.szakdolgozat.model.Lesson
+import com.smarko.languageLearner.model.Lesson
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import kotlinx.coroutines.flow.MutableStateFlow

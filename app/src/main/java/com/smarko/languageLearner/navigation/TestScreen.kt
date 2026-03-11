@@ -1,10 +1,12 @@
-package com.example.szakdolgozat.navigation
+package com.smarko.languageLearner.navigation
 
 import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -14,14 +16,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.example.szakdolgozat.model.CourseProgress
-import com.example.szakdolgozat.model.TestQuestion
-import com.example.szakdolgozat.viewmodel.LearningViewModel
-import com.example.szakdolgozat.viewmodel.UserViewModel
+import com.smarko.languageLearner.model.CourseProgress
+import com.smarko.languageLearner.model.TestQuestion
+import com.smarko.languageLearner.viewmodel.LearningViewModel
+import com.smarko.languageLearner.viewmodel.UserViewModel
 import java.util.Locale
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TestScreen(
     lessonId: String,
@@ -65,28 +66,46 @@ fun TestScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(if (!isTestFinished) "Teszt: ${currentQuestionIndex + 1}/${questions.size}" else "Eredmény")
-                }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(start = 24.dp, end = 24.dp, top = 0.dp, bottom = 16.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .offset(y = (-8).dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(
+                onClick = { navController.popBackStack() },
+                modifier = Modifier.offset(x = (-12).dp)
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Vissza",
+                    tint = MaterialTheme.colorScheme.primary
+                )
+            }
+            Text(
+                text = if (!isTestFinished && questions.isNotEmpty()) "Teszt: ${currentQuestionIndex + 1}/${questions.size}" else "Eredmény",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.offset(x = (-8).dp)
             )
         }
-    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .padding(16.dp)
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            if (wasAlreadyCompletedAtStart && !isTestFinished) {
+            if (wasAlreadyCompletedAtStart && !isTestFinished && questions.isNotEmpty()) {
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)
                 ) {
                     Text(
                         text = "Ezt a tesztet már teljesítetted.",
@@ -98,10 +117,13 @@ fun TestScreen(
             }
 
             if (questions.isEmpty()) {
+                Spacer(modifier = Modifier.height(32.dp))
                 Text("Ebben a leckében még nincsenek tesztek.")
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(onClick = { navController.popBackStack() }) { Text("Vissza") }
+
             } else if (isTestFinished) {
+                Spacer(modifier = Modifier.height(32.dp))
                 Text(
                     text = if (score == questions.size) "Tökéletes!" else "Teszt vége",
                     style = MaterialTheme.typography.headlineMedium,
@@ -114,6 +136,8 @@ fun TestScreen(
                     style = MaterialTheme.typography.headlineLarge,
                     color = Color(0xFF58CC02)
                 )
+
+                Spacer(modifier = Modifier.height(8.dp))
                 if (xpEarnedNow) {
                     val xpEarned = score * 10
                     Text("+$xpEarned XP", style = MaterialTheme.typography.titleLarge, color = Color(0xFF58CC02), fontWeight = FontWeight.Bold)
@@ -123,9 +147,16 @@ fun TestScreen(
                     Text("Nem tökéletes (0 XP)", color = MaterialTheme.colorScheme.error)
                 }
 
-                Spacer(modifier = Modifier.height(32.dp))
-                Button(onClick = { navController.popBackStack() }, modifier = Modifier.fillMaxWidth()) { Text("Vissza a leckéhez") }
+                Spacer(modifier = Modifier.height(48.dp))
+                Button(
+                    onClick = { navController.popBackStack() },
+                    modifier = Modifier.fillMaxWidth().height(50.dp)
+                ) {
+                    Text("Vissza a leckéhez", fontSize = 16.sp)
+                }
+
             } else {
+                Spacer(modifier = Modifier.height(16.dp))
                 val currentQuestion = questions[currentQuestionIndex]
 
                 when (currentQuestion.type) {
@@ -136,6 +167,7 @@ fun TestScreen(
                 }
 
                 Spacer(modifier = Modifier.height(32.dp))
+
                 currentQuestion.options.forEach { option ->
                     val isSelected = selectedAnswer == option
                     val isCorrect = option == currentQuestion.correctAnswer
@@ -151,19 +183,20 @@ fun TestScreen(
 
                     Button(
                         onClick = { if (!isAnswerChecked) selectedAnswer = option },
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).height(56.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = buttonContainerColor,
                             contentColor = if (isSelected || isAnswerChecked) Color.White else MaterialTheme.colorScheme.onSurface
                         ),
                         border = if (hasBorder) BorderStroke(1.dp, MaterialTheme.colorScheme.outline) else null,
-                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
+                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp),
+                        shape = MaterialTheme.shapes.medium
                     ) {
-                        Text(text = option, fontWeight = FontWeight.Bold)
+                        Text(text = option, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     }
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(32.dp))
 
                 Button(
                     onClick = {
@@ -181,23 +214,29 @@ fun TestScreen(
                         }
                     },
                     enabled = selectedAnswer != null,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().height(50.dp)
                 ) {
-                    Text(if (!isAnswerChecked) "Ellenőrzés" else if (currentQuestionIndex < questions.size - 1) "Következő" else "Befejezés")
+                    Text(
+                        text = if (!isAnswerChecked) "Ellenőrzés" else if (currentQuestionIndex < questions.size - 1) "Következő" else "Befejezés",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             }
         }
     }
 }
+
 @Composable
 fun FillBlankQuestion(question: TestQuestion) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Egészítsd ki a mondatot!", style = MaterialTheme.typography.labelLarge)
+        Text("Egészítsd ki a mondatot!", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = question.question.replace("___", "________"),
             style = MaterialTheme.typography.headlineSmall,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            fontWeight = FontWeight.Bold
         )
     }
 }
@@ -205,33 +244,33 @@ fun FillBlankQuestion(question: TestQuestion) {
 @Composable
 fun ListeningQuestion(question: TestQuestion, tts: TextToSpeech?) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Hallgasd meg és válaszolj!", style = MaterialTheme.typography.labelLarge)
+        Text("Hallgasd meg és válaszolj!", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.height(16.dp))
         Button(
             onClick = { tts?.speak(question.audioText, TextToSpeech.QUEUE_FLUSH, null, null) },
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1CB0F6))
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1CB0F6)),
+            modifier = Modifier.height(50.dp)
         ) {
-            Text("Lejátszás", color = Color.White)
+            Text("▶ Lejátszás", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
-        Spacer(modifier = Modifier.height(16.dp))
-
     }
 }
 
 @Composable
 fun DialogueQuestion(question: TestQuestion) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Párbeszéd - Válaszd ki a helyes választ!", style = MaterialTheme.typography.labelLarge)
+        Text("Párbeszéd - Válaszd ki a helyes választ!", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.height(16.dp))
         Card(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.fillMaxWidth(),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
         ) {
             Text(
                 text = question.question,
                 modifier = Modifier.padding(16.dp),
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center
             )
         }
     }

@@ -1,4 +1,4 @@
-package com.example.szakdolgozat
+package com.smarko.languageLearner
 
 import org.junit.Test
 

@@ -1,4 +1,4 @@
-package com.example.szakdolgozat.viewmodel
+package com.smarko.languageLearner.viewmodel
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -40,13 +41,24 @@ class AuthViewModel : ViewModel() {
         }
     }
 
-    fun register(email: String, password: String) {
+    fun register(email: String, password: String, username: String) {
         viewModelScope.launch {
             try {
                 val result = auth.createUserWithEmailAndPassword(email, password).await()
+                val userId = result.user?.uid
+                if (userId != null) {
+                    val db = FirebaseFirestore.getInstance()
+                    val newUser = hashMapOf(
+                        "username" to username,
+                        "selectedLanguage" to "Angol",
+                        "courses" to emptyMap<String, Any>()
+                    )
+                    db.collection("users").document(userId).set(newUser).await()
+                }
+
                 _user.value = result.user
                 _error.value = null
-                Log.d("AuthViewModel", "Sikeres regisztráció: ${result.user?.uid}")
+                Log.d("AuthViewModel", "Sikeres regisztráció: $userId")
             } catch (e: FirebaseAuthException) {
                 _error.value = mapFirebaseError(e)
                 Log.w("AuthViewModel", "Regisztrációs hiba: ${e.errorCode}", e)

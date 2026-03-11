@@ -1,4 +1,4 @@
-package com.example.szakdolgozat.model
+package com.smarko.languageLearner.model
 
 data class Lesson(
     val id: String = "",

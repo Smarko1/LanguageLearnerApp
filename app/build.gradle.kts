@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.szakdolgozat"
+    namespace = "com.smarko.languageLearner"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.szakdolgozat"
+        applicationId = "com.smarko.languageLearner"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -58,7 +58,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     // Ezek a függőségek lettek hozzáadva
-    implementation(platform("com.google.firebase:firebase-bom:34.5.0"))
+    implementation(platform("com.google.firebase:firebase-bom:34.9.0"))
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-auth")
     implementation("androidx.navigation:navigation-compose:2.7.7")

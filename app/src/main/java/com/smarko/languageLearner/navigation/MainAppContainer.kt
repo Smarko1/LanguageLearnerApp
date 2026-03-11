@@ -1,16 +1,13 @@
-package com.example.szakdolgozat.navigation
+package com.smarko.languageLearner.navigation
 
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -20,10 +17,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.szakdolgozat.viewmodel.AuthViewModel
-import com.example.szakdolgozat.viewmodel.LearningViewModel
-import com.example.szakdolgozat.viewmodel.UserViewModel
-
+import com.smarko.languageLearner.viewmodel.AuthViewModel
+import com.smarko.languageLearner.viewmodel.LearningViewModel
+import com.smarko.languageLearner.viewmodel.UserViewModel
 
 object BottomNavRoutes {
     const val FLASHCARDS = "bottom_flashcards"
@@ -64,14 +60,17 @@ fun MainAppContainer(authViewModel: AuthViewModel) {
 
     Scaffold(
         bottomBar = {
-            NavigationBar {
+            NavigationBar(
+                modifier = Modifier.height(60.dp),
+                windowInsets = WindowInsets(0.dp),
+                containerColor = MaterialTheme.colorScheme.surfaceVariant
+            ) {
                 val navBackStackEntry by internalNavController.currentBackStackEntryAsState()
                 val currentDestination = navBackStackEntry?.destination
 
                 navItems.forEach { item ->
                     NavigationBarItem(
-                        icon = { Box(modifier = Modifier.size(0.dp)) },
-                        label = {
+                        icon = {
                             Text(
                                 text = item.label,
                                 style = MaterialTheme.typography.bodyLarge,
@@ -79,6 +78,11 @@ fun MainAppContainer(authViewModel: AuthViewModel) {
                             )
                         },
                         selected = currentDestination?.hierarchy?.any { it.route == item.route } == true,
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.primary,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            indicatorColor = MaterialTheme.colorScheme.primaryContainer
+                        ),
                         onClick = {
                             internalNavController.navigate(item.route) {
                                 popUpTo(internalNavController.graph.findStartDestination().id) {
@@ -168,117 +172,5 @@ fun MainAppContainer(authViewModel: AuthViewModel) {
                 }
             }
         }
-    }
-}
-@Composable
-fun ProfileScreen(authViewModel: AuthViewModel, userViewModel: UserViewModel) {
-    val user by userViewModel.user.collectAsState()
-    val authUser by authViewModel.user.collectAsState()
-
-    val currentProgress = userViewModel.getCurrentProgress()
-
-    val level = (currentProgress.xp / 100) + 1
-    val progressInLevel = (currentProgress.xp % 100).toFloat() / 100f
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Spacer(modifier = Modifier.height(32.dp))
-        Text(text = "Profil", style = MaterialTheme.typography.headlineLarge)
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Text(text = "Bejelentkezve mint:", style = MaterialTheme.typography.bodyMedium, color = Color.Gray)
-        Text(
-            text = authUser?.email ?: "Betöltés...",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Text(text = "Válassz nyelvet:", style = MaterialTheme.typography.titleMedium, color = Color.Gray)
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(24.dp)
-        ) {
-            LanguageButton(
-                flagEmoji = "🇬🇧",
-                languageName = "Angol",
-                isSelected = user.selectedLanguage == "Angol",
-                onClick = { userViewModel.changeLanguage("Angol") }
-            )
-
-            LanguageButton(
-                flagEmoji = "🇫🇷",
-                languageName = "Francia",
-                isSelected = user.selectedLanguage == "Francia",
-                onClick = { userViewModel.changeLanguage("Francia") }
-            )
-        }
-
-        Spacer(modifier = Modifier.height(48.dp))
-
-        Text(
-            text = "${user.selectedLanguage} szint: $level",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = "Összes XP: ${currentProgress.xp}",
-            style = MaterialTheme.typography.bodyLarge
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Text(text = "Következő szint:", style = MaterialTheme.typography.bodySmall)
-        Spacer(modifier = Modifier.height(8.dp))
-        LinearProgressIndicator(
-            progress = { progressInLevel },
-            modifier = Modifier.fillMaxWidth().height(12.dp),
-        )
-        Text(
-            text = "${currentProgress.xp % 100} / 100 XP",
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(top = 4.dp)
-        )
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        Button(onClick = { authViewModel.signOut() }) {
-            Text("Kijelentkezés")
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-    }
-}
-
-@Composable
-fun LanguageButton(
-    flagEmoji: String,
-    languageName: String,
-    isSelected: Boolean,
-    onClick: () -> Unit
-) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Button(
-            onClick = onClick,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.LightGray
-            ),
-            modifier = Modifier.size(64.dp),
-            contentPadding = PaddingValues(0.dp)
-        ) {
-            Text(text = flagEmoji, style = androidx.compose.ui.text.TextStyle(fontSize = 32.sp))
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = languageName,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-        )
     }
 }
