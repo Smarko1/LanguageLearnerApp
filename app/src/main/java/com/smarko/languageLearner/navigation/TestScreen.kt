@@ -2,6 +2,8 @@ package com.smarko.languageLearner.navigation
 
 import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -23,6 +25,7 @@ import com.smarko.languageLearner.model.TestQuestion
 import com.smarko.languageLearner.viewmodel.LearningViewModel
 import com.smarko.languageLearner.viewmodel.UserViewModel
 import java.util.Locale
+
 @Composable
 fun TestScreen(
     lessonId: String,
@@ -163,64 +166,81 @@ fun TestScreen(
                     "fill_blank" -> FillBlankQuestion(currentQuestion)
                     "listening" -> ListeningQuestion(currentQuestion, tts)
                     "dialogue" -> DialogueQuestion(currentQuestion)
+                    "translation" -> TranslationQuestion(currentQuestion)
+                    "word_match" -> {
+                        WordMatchQuestion(
+                            question = currentQuestion,
+                            onCompleted = { allCorrect ->
+                                if (allCorrect) score++
+                                if (currentQuestionIndex < questions.size - 1) {
+                                    currentQuestionIndex++
+                                } else {
+                                    isTestFinished = true
+                                }
+                            }
+                        )
+                        return@Column
+                    }
                     else -> Text("Ismeretlen kérdés típus")
                 }
 
-                Spacer(modifier = Modifier.height(32.dp))
+                if (currentQuestion.type != "word_match") {
+                    Spacer(modifier = Modifier.height(32.dp))
 
-                currentQuestion.options.forEach { option ->
-                    val isSelected = selectedAnswer == option
-                    val isCorrect = option == currentQuestion.correctAnswer
+                    currentQuestion.options.forEach { option ->
+                        val isSelected = selectedAnswer == option
+                        val isCorrect = option == currentQuestion.correctAnswer
 
-                    val buttonContainerColor = when {
-                        isAnswerChecked && isCorrect -> Color(0xFF4CAF50)
-                        isAnswerChecked && isSelected && !isCorrect -> MaterialTheme.colorScheme.error
-                        isSelected -> MaterialTheme.colorScheme.primary
-                        else -> MaterialTheme.colorScheme.surface
+                        val buttonContainerColor = when {
+                            isAnswerChecked && isCorrect -> Color(0xFF4CAF50)
+                            isAnswerChecked && isSelected && !isCorrect -> MaterialTheme.colorScheme.error
+                            isSelected -> MaterialTheme.colorScheme.primary
+                            else -> MaterialTheme.colorScheme.surface
+                        }
+
+                        val hasBorder = !isSelected && !isAnswerChecked
+
+                        Button(
+                            onClick = { if (!isAnswerChecked) selectedAnswer = option },
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).height(56.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = buttonContainerColor,
+                                contentColor = if (isSelected || isAnswerChecked) Color.White else MaterialTheme.colorScheme.onSurface
+                            ),
+                            border = if (hasBorder) BorderStroke(1.dp, MaterialTheme.colorScheme.outline) else null,
+                            elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp),
+                            shape = MaterialTheme.shapes.medium
+                        ) {
+                            Text(text = option, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        }
                     }
 
-                    val hasBorder = !isSelected && !isAnswerChecked
+                    Spacer(modifier = Modifier.height(32.dp))
 
                     Button(
-                        onClick = { if (!isAnswerChecked) selectedAnswer = option },
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).height(56.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = buttonContainerColor,
-                            contentColor = if (isSelected || isAnswerChecked) Color.White else MaterialTheme.colorScheme.onSurface
-                        ),
-                        border = if (hasBorder) BorderStroke(1.dp, MaterialTheme.colorScheme.outline) else null,
-                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp),
-                        shape = MaterialTheme.shapes.medium
-                    ) {
-                        Text(text = option, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(32.dp))
-
-                Button(
-                    onClick = {
-                        if (!isAnswerChecked) {
-                            isAnswerChecked = true
-                            if (selectedAnswer == currentQuestion.correctAnswer) score++
-                        } else {
-                            if (currentQuestionIndex < questions.size - 1) {
-                                currentQuestionIndex++
-                                selectedAnswer = null
-                                isAnswerChecked = false
+                        onClick = {
+                            if (!isAnswerChecked) {
+                                isAnswerChecked = true
+                                if (selectedAnswer == currentQuestion.correctAnswer) score++
                             } else {
-                                isTestFinished = true
+                                if (currentQuestionIndex < questions.size - 1) {
+                                    currentQuestionIndex++
+                                    selectedAnswer = null
+                                    isAnswerChecked = false
+                                } else {
+                                    isTestFinished = true
+                                }
                             }
-                        }
-                    },
-                    enabled = selectedAnswer != null,
-                    modifier = Modifier.fillMaxWidth().height(50.dp)
-                ) {
-                    Text(
-                        text = if (!isAnswerChecked) "Ellenőrzés" else if (currentQuestionIndex < questions.size - 1) "Következő" else "Befejezés",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                        },
+                        enabled = selectedAnswer != null,
+                        modifier = Modifier.fillMaxWidth().height(50.dp)
+                    ) {
+                        Text(
+                            text = if (!isAnswerChecked) "Ellenőrzés" else if (currentQuestionIndex < questions.size - 1) "Következő" else "Befejezés",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
         }
@@ -272,6 +292,216 @@ fun DialogueQuestion(question: TestQuestion) {
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
+        }
+    }
+}
+
+@Composable
+fun TranslationQuestion(question: TestQuestion) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            "Fordítsd le a szót!",
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Card(
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+            modifier = Modifier.fillMaxWidth(),
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        ) {
+            Text(
+                text = question.question,
+                modifier = Modifier
+                    .padding(24.dp)
+                    .fillMaxWidth(),
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
+    }
+}
+
+@Composable
+fun WordMatchQuestion(
+    question: TestQuestion,
+    onCompleted: (Boolean) -> Unit
+) {
+    val pairs = question.matchPairs
+
+    val leftWords = remember { pairs.map { it.word } }
+    val rightWords = remember { pairs.map { it.translation }.shuffled() }
+
+    var selectedLeft by remember { mutableStateOf<String?>(null) }
+    var selectedRight by remember { mutableStateOf<String?>(null) }
+
+    var matchedPairs by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    var wrongPair by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var showResult by remember { mutableStateOf(false) }
+    var allCorrect by remember { mutableStateOf(false) }
+
+    LaunchedEffect(selectedLeft, selectedRight) {
+        if (selectedLeft != null && selectedRight != null) {
+            val left = selectedLeft!!
+            val right = selectedRight!!
+
+            val correctTranslation = pairs.find { it.word == left }?.translation
+
+            if (right == correctTranslation) {
+                matchedPairs = matchedPairs + (left to right)
+            } else {
+                wrongPair = Pair(left, right)
+                kotlinx.coroutines.delay(600)
+                wrongPair = null
+            }
+
+            selectedLeft = null
+            selectedRight = null
+        }
+    }
+
+    LaunchedEffect(matchedPairs.size) {
+        if (matchedPairs.size == pairs.size && pairs.isNotEmpty()) {
+            kotlinx.coroutines.delay(500)
+            allCorrect = true
+            showResult = true
+        }
+    }
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(
+            "Párosítsd össze a szavakat!",
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            "${matchedPairs.size} / ${pairs.size} párosítva",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                leftWords.forEach { word ->
+                    val isMatched = matchedPairs.containsKey(word)
+                    val isSelected = selectedLeft == word
+                    val isWrong = wrongPair?.first == word
+
+                    val containerColor = when {
+                        isMatched -> Color(0xFF4CAF50)
+                        isWrong -> MaterialTheme.colorScheme.error
+                        isSelected -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.surfaceVariant
+                    }
+
+                    val textColor = when {
+                        isMatched || isSelected || isWrong -> Color.White
+                        else -> MaterialTheme.colorScheme.onSurface
+                    }
+
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                            .clickable(enabled = !isMatched) {
+                                selectedLeft = if (isSelected) null else word
+                            },
+                        colors = CardDefaults.cardColors(containerColor = containerColor),
+                        elevation = CardDefaults.cardElevation(
+                            defaultElevation = if (isSelected) 6.dp else 2.dp
+                        )
+                    ) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = word,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 16.sp,
+                                color = textColor
+                            )
+                        }
+                    }
+                }
+            }
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                rightWords.forEach { translation ->
+                    val isMatched = matchedPairs.containsValue(translation)
+                    val isSelected = selectedRight == translation
+                    val isWrong = wrongPair?.second == translation
+
+                    val containerColor = when {
+                        isMatched -> Color(0xFF4CAF50)
+                        isWrong -> MaterialTheme.colorScheme.error
+                        isSelected -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.surfaceVariant
+                    }
+
+                    val textColor = when {
+                        isMatched || isSelected || isWrong -> Color.White
+                        else -> MaterialTheme.colorScheme.onSurface
+                    }
+
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                            .clickable(enabled = !isMatched) {
+                                selectedRight = if (isSelected) null else translation
+                            },
+                        colors = CardDefaults.cardColors(containerColor = containerColor),
+                        elevation = CardDefaults.cardElevation(
+                            defaultElevation = if (isSelected) 6.dp else 2.dp
+                        )
+                    ) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = translation,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 16.sp,
+                                color = textColor
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        if (showResult) {
+            Button(
+                onClick = { onCompleted(allCorrect) },
+                modifier = Modifier.fillMaxWidth().height(50.dp)
+            ) {
+                Text(
+                    "Következő",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
     }
 }

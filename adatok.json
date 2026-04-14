@@ -1,0 +1,436 @@
+[
+  {
+    "collection": "Angol",
+    "order": 1,
+    "title": "Alapok",
+    "grammar": {
+      "title": "A Létige (To Be)",
+      "explanation": "Az angolban a 'lenni' igét ragozzuk. I am (Én vagyok), You are (Te vagy), He/She is (Ő van)."
+    },
+    "flashcards": [
+      { "word": "I", "translation": "Én" },
+      { "word": "You", "translation": "Te" },
+      { "word": "Hello", "translation": "Szia" },
+      { "word": "Man", "translation": "Férfi" },
+      { "word": "Woman", "translation": "Nő" }
+    ],
+    "tests": [
+      {
+        "type": "fill_blank",
+        "question": "I ___ a student.",
+        "correctAnswer": "am",
+        "options": ["is", "am", "are"]
+      },
+      {
+        "type": "listening",
+        "question": "Mit hallottál?",
+        "audioText": "Hello man",
+        "correctAnswer": "Hello man",
+        "options": ["Hello woman", "Hello man", "I am a man"]
+      },
+      {
+        "type": "dialogue",
+        "question": "Are you a student?",
+        "correctAnswer": "Yes, I am.",
+        "options": ["Yes, I am.", "No, he is.", "Hello."]
+      },
+      {
+        "type": "translation",
+        "question": "Woman",
+        "correctAnswer": "Nő",
+        "options": ["Férfi", "Nő", "Te", "Szia"]
+      },
+      {
+        "type": "word_match",
+        "question": "Párosítsd össze a szavakat a fordításukkal!",
+        "correctAnswer": "",
+        "options": [],
+        "matchPairs": [
+          { "word": "I", "translation": "Én" },
+          { "word": "Hello", "translation": "Szia" },
+          { "word": "Man", "translation": "Férfi" },
+          { "word": "Woman", "translation": "Nő" }
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "Angol",
+    "order": 2,
+    "title": "Állatok",
+    "grammar": {
+      "title": "Többesszám",
+      "explanation": "Angolul a többesszámot általában egy 's' betű hozzáadásával képezzük a szó végén. Például: One cat -> Two cats."
+    },
+    "flashcards": [
+      { "word": "Dog", "translation": "Kutya" },
+      { "word": "Cat", "translation": "Macska" },
+      { "word": "Horse", "translation": "Ló" },
+      { "word": "Bird", "translation": "Madár" },
+      { "word": "Bear", "translation": "Medve" }
+    ],
+    "tests": [
+      {
+        "type": "fill_blank",
+        "question": "The ___ barks.",
+        "correctAnswer": "dog",
+        "options": ["cat", "dog", "bird"]
+      },
+      {
+        "type": "listening",
+        "question": "Mit hallottál?",
+        "audioText": "I see a big bear",
+        "correctAnswer": "I see a big bear",
+        "options": ["I see a big bird", "I see a big bear", "I see a big dog"]
+      },
+      {
+        "type": "dialogue",
+        "question": "Do you like horses?",
+        "correctAnswer": "Yes, I love them.",
+        "options": ["No, I am a cat.", "Yes, I love them.", "I am eating."]
+      },
+      {
+        "type": "translation",
+        "question": "Bear",
+        "correctAnswer": "Medve",
+        "options": ["Kutya", "Madár", "Medve", "Ló"]
+      },
+      {
+        "type": "word_match",
+        "question": "Párosítsd össze az állatokat!",
+        "correctAnswer": "",
+        "options": [],
+        "matchPairs": [
+          { "word": "Dog", "translation": "Kutya" },
+          { "word": "Cat", "translation": "Macska" },
+          { "word": "Horse", "translation": "Ló" },
+          { "word": "Bird", "translation": "Madár" }
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "Angol",
+    "order": 3,
+    "title": "Ételek",
+    "grammar": {
+      "title": "Határozatlan névelő (a/an)",
+      "explanation": "Használj 'a'-t mássalhangzók előtt (pl. a pear), és 'an'-t magánhangzók előtt (pl. an apple)."
+    },
+    "flashcards": [
+      { "word": "Apple", "translation": "Alma" },
+      { "word": "Bread", "translation": "Kenyér" },
+      { "word": "Water", "translation": "Víz" },
+      { "word": "Milk", "translation": "Tej" },
+      { "word": "Coffee", "translation": "Kávé" }
+    ],
+    "tests": [
+      {
+        "type": "fill_blank",
+        "question": "I drink ___.",
+        "correctAnswer": "water",
+        "options": ["bread", "water", "apple"]
+      },
+      {
+        "type": "listening",
+        "question": "Mit hallottál?",
+        "audioText": "This is an apple",
+        "correctAnswer": "This is an apple",
+        "options": ["This is a pear", "This is an apple", "This is water"]
+      },
+      {
+        "type": "dialogue",
+        "question": "What do you eat?",
+        "correctAnswer": "I eat bread.",
+        "options": ["I eat bread.", "I drink milk.", "Hello."]
+      },
+      {
+        "type": "translation",
+        "question": "Coffee",
+        "correctAnswer": "Kávé",
+        "options": ["Víz", "Tej", "Kávé", "Kenyér"]
+      },
+      {
+        "type": "word_match",
+        "question": "Párosítsd össze az ételeket!",
+        "correctAnswer": "",
+        "options": [],
+        "matchPairs": [
+          { "word": "Apple", "translation": "Alma" },
+          { "word": "Bread", "translation": "Kenyér" },
+          { "word": "Water", "translation": "Víz" },
+          { "word": "Milk", "translation": "Tej" }
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "Angol",
+    "order": 4,
+    "title": "Család",
+    "grammar": {
+      "title": "Birtokos névmások",
+      "explanation": "A birtokviszonyt angolul olyan szavakkal fejezzük ki, mint a my (enyém), your (tiéd), his (övé - fiú), her (övé - lány)."
+    },
+    "flashcards": [
+      { "word": "Mother", "translation": "Anya" },
+      { "word": "Father", "translation": "Apa" },
+      { "word": "Brother", "translation": "Fivér" },
+      { "word": "Sister", "translation": "Lánytestvér" },
+      { "word": "Family", "translation": "Család" }
+    ],
+    "tests": [
+      {
+        "type": "fill_blank",
+        "question": "She is my ___.",
+        "correctAnswer": "sister",
+        "options": ["brother", "sister", "father"]
+      },
+      {
+        "type": "listening",
+        "question": "Mit hallottál?",
+        "audioText": "This is my family",
+        "correctAnswer": "This is my family",
+        "options": ["This is my family", "This is your family", "This is my father"]
+      },
+      {
+        "type": "dialogue",
+        "question": "Is he your brother?",
+        "correctAnswer": "Yes, he is.",
+        "options": ["Yes, he is.", "No, she is not.", "I am a brother."]
+      },
+      {
+        "type": "translation",
+        "question": "Family",
+        "correctAnswer": "Család",
+        "options": ["Anya", "Család", "Fivér", "Apa"]
+      },
+      {
+        "type": "word_match",
+        "question": "Párosítsd össze a családtagokat!",
+        "correctAnswer": "",
+        "options": [],
+        "matchPairs": [
+          { "word": "Mother", "translation": "Anya" },
+          { "word": "Father", "translation": "Apa" },
+          { "word": "Brother", "translation": "Fivér" },
+          { "word": "Sister", "translation": "Lánytestvér" }
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "Angol",
+    "order": 5,
+    "title": "Színek",
+    "grammar": {
+      "title": "Melléknevek helye",
+      "explanation": "Az angolban a melléknév mindig a főnév előtt áll. Például: A red car (Egy piros autó)."
+    },
+    "flashcards": [
+      { "word": "Red", "translation": "Piros" },
+      { "word": "Blue", "translation": "Kék" },
+      { "word": "Green", "translation": "Zöld" },
+      { "word": "Yellow", "translation": "Sárga" },
+      { "word": "Black", "translation": "Fekete" }
+    ],
+    "tests": [
+      {
+        "type": "fill_blank",
+        "question": "The sky is ___.",
+        "correctAnswer": "blue",
+        "options": ["green", "blue", "red"]
+      },
+      {
+        "type": "listening",
+        "question": "Mit hallottál?",
+        "audioText": "I have a yellow car",
+        "correctAnswer": "I have a yellow car",
+        "options": ["I have a green car", "I have a red car", "I have a yellow car"]
+      },
+      {
+        "type": "dialogue",
+        "question": "Is the apple red?",
+        "correctAnswer": "Yes, it is.",
+        "options": ["Yes, it is.", "No, it is blue.", "I like apples."]
+      },
+      {
+        "type": "translation",
+        "question": "Green",
+        "correctAnswer": "Zöld",
+        "options": ["Piros", "Kék", "Zöld", "Fekete"]
+      },
+      {
+        "type": "word_match",
+        "question": "Párosítsd össze a színeket!",
+        "correctAnswer": "",
+        "options": [],
+        "matchPairs": [
+          { "word": "Red", "translation": "Piros" },
+          { "word": "Blue", "translation": "Kék" },
+          { "word": "Green", "translation": "Zöld" },
+          { "word": "Yellow", "translation": "Sárga" }
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "Angol",
+    "order": 6,
+    "title": "Ruhák",
+    "grammar": {
+      "title": "Viselni valamit",
+      "explanation": "A 'wear' ige jelenti a ruha viselését. Jelen időben: I wear (Én hordok), He wears (Ő hord)."
+    },
+    "flashcards": [
+      { "word": "Shirt", "translation": "Inge / Póló" },
+      { "word": "Pants", "translation": "Nadrág" },
+      { "word": "Shoes", "translation": "Cipő" },
+      { "word": "Hat", "translation": "Kalap" },
+      { "word": "Dress", "translation": "Ruha" }
+    ],
+    "tests": [
+      {
+        "type": "fill_blank",
+        "question": "I wear black ___ on my feet.",
+        "correctAnswer": "shoes",
+        "options": ["hat", "shoes", "shirt"]
+      },
+      {
+        "type": "listening",
+        "question": "Mit hallottál?",
+        "audioText": "He wears a hat",
+        "correctAnswer": "He wears a hat",
+        "options": ["She wears a dress", "He wears a hat", "I wear pants"]
+      },
+      {
+        "type": "dialogue",
+        "question": "Do you like my dress?",
+        "correctAnswer": "Yes, it is beautiful.",
+        "options": ["Yes, it is beautiful.", "No, I wear shoes.", "I am wearing a hat."]
+      },
+      {
+        "type": "translation",
+        "question": "Hat",
+        "correctAnswer": "Kalap",
+        "options": ["Cipő", "Nadrág", "Kalap", "Ruha"]
+      },
+      {
+        "type": "word_match",
+        "question": "Párosítsd össze a ruhákat!",
+        "correctAnswer": "",
+        "options": [],
+        "matchPairs": [
+          { "word": "Shirt", "translation": "Inge / Póló" },
+          { "word": "Pants", "translation": "Nadrág" },
+          { "word": "Shoes", "translation": "Cipő" },
+          { "word": "Hat", "translation": "Kalap" }
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "Francia",
+    "order": 1,
+    "title": "Alapok 1",
+    "grammar": {
+      "title": "A Köszönés",
+      "explanation": "A leggyakoribb köszönés a 'Bonjour' (Jó napot). Este a 'Bonsoir'-t használják."
+    },
+    "flashcards": [
+      { "word": "Bonjour", "translation": "Sziasztok / Jó napot" },
+      { "word": "Merci", "translation": "Köszönöm" },
+      { "word": "Oui", "translation": "Igen" }
+    ],
+    "tests": [
+      {
+        "type": "fill_blank",
+        "question": "___, Marie.",
+        "correctAnswer": "Bonjour",
+        "options": ["Bonjour", "Au revoir", "Nuit"]
+      },
+      {
+        "type": "listening",
+        "question": "Mit hallottál?",
+        "audioText": "Merci beaucoup",
+        "correctAnswer": "Merci beaucoup",
+        "options": ["Merci beaucoup", "Bonjour", "S'il vous plait"]
+      },
+      {
+        "type": "dialogue",
+        "question": "Ça va?",
+        "correctAnswer": "Ça va bien, merci.",
+        "options": ["Oui.", "Ça va bien, merci.", "Bonjour."]
+      },
+      {
+        "type": "translation",
+        "question": "Merci",
+        "correctAnswer": "Köszönöm",
+        "options": ["Igen", "Köszönöm", "Jó napot"]
+      },
+      {
+        "type": "word_match",
+        "question": "Párosítsd össze a francia szavakat!",
+        "correctAnswer": "",
+        "options": [],
+        "matchPairs": [
+          { "word": "Bonjour", "translation": "Sziasztok / Jó napot" },
+          { "word": "Merci", "translation": "Köszönöm" },
+          { "word": "Oui", "translation": "Igen" }
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "Francia",
+    "order": 2,
+    "title": "Alapok 2",
+    "grammar": {
+      "title": "A Köszönés",
+      "explanation": "A leggyakoribb köszönés a 'Bonjour' (Jó napot). Este a 'Bonsoir'-t használják."
+    },
+    "flashcards": [
+      { "word": "Bonjour", "translation": "Sziasztok / Jó napot" },
+      { "word": "Merci", "translation": "Köszönöm" },
+      { "word": "Oui", "translation": "Igen" }
+    ],
+    "tests": [
+      {
+        "type": "fill_blank",
+        "question": "___, Marie.",
+        "correctAnswer": "Bonjour",
+        "options": ["Bonjour", "Au revoir", "Nuit"]
+      },
+      {
+        "type": "listening",
+        "question": "Mit hallottál?",
+        "audioText": "Merci beaucoup",
+        "correctAnswer": "Merci beaucoup",
+        "options": ["Merci beaucoup", "Bonjour", "S'il vous plait"]
+      },
+      {
+        "type": "dialogue",
+        "question": "Ça va?",
+        "correctAnswer": "Ça va bien, merci.",
+        "options": ["Oui.", "Ça va bien, merci.", "Bonjour."]
+      },
+      {
+        "type": "translation",
+        "question": "Oui",
+        "correctAnswer": "Igen",
+        "options": ["Köszönöm", "Igen", "Jó napot"]
+      },
+      {
+        "type": "word_match",
+        "question": "Párosítsd össze a francia szavakat!",
+        "correctAnswer": "",
+        "options": [],
+        "matchPairs": [
+          { "word": "Bonjour", "translation": "Sziasztok / Jó napot" },
+          { "word": "Merci", "translation": "Köszönöm" },
+          { "word": "Oui", "translation": "Igen" }
+        ]
+      }
+    ]
+  }
+]

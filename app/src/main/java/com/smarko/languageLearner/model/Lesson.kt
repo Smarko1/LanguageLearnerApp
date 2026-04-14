@@ -24,5 +24,11 @@ data class TestQuestion(
     val question: String = "",
     val correctAnswer: String = "",
     val options: List<String> = emptyList(),
-    val audioText: String = ""
+    val audioText: String = "",
+    val matchPairs: List<MatchPair> = emptyList()
+)
+
+data class MatchPair(
+    val word: String = "",
+    val translation: String = ""
 )
