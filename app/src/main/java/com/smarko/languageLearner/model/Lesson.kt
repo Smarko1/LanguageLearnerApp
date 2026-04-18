@@ -9,6 +9,15 @@ data class Lesson(
     val tests: List<TestQuestion> = emptyList()
 )
 
+data class TestQuestion(
+    val type: String = "",
+    val question: String = "",
+    val correctAnswer: String = "",
+    val options: List<String> = emptyList(),
+    val audioText: String = "",
+    val matchPairs: List<MatchPair> = emptyList()
+)
+
 data class Grammar(
     val title: String = "",
     val explanation: String = ""
@@ -17,15 +26,6 @@ data class Grammar(
 data class Flashcard(
     val word: String = "",
     val translation: String = ""
-)
-
-data class TestQuestion(
-    val type: String = "",
-    val question: String = "",
-    val correctAnswer: String = "",
-    val options: List<String> = emptyList(),
-    val audioText: String = "",
-    val matchPairs: List<MatchPair> = emptyList()
 )
 
 data class MatchPair(
