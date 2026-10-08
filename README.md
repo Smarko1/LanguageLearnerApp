@@ -1,2 +1,1 @@
-# Szakdolgozat
-
+# Language Learner App
